@@ -7,7 +7,7 @@ rewrites the cell it touches.
 camera ──RS-422 FreeD──► UNO R4 WiFi (src/main.cpp)        ──UDP──► XR engines
                               │ diag broadcast UDP 50999, control UDP 50998
                               ▼
-ts5-server, /opt/xr-freed-to-udp                 browsers on the office LAN
+ts5-server, a release's package                  browsers on the office LAN
 ┌─────────────────────────────────────────────┐          │
 │ dashboard/server/    xrfd-dashboard (Rust)   │◄─────────┘ http://ts5:10000
 │   http.rs routes     bridge.rs the one       │   SSE live updates
@@ -17,7 +17,7 @@ ts5-server, /opt/xr-freed-to-udp                 browsers on the office LAN
 │                      on disk, data/history/  │
 │   service.rs, clock.rs, main.rs              │
 │ dashboard/frontend/  Svelte + Vite, built to │
-│                      dist/ by install.sh     │
+│                      dist/ by the release    │
 └─────────────────────────────────────────────┘
 ```
 
@@ -27,10 +27,12 @@ ts5-server, /opt/xr-freed-to-udp                 browsers on the office LAN
 | `test/` | the native unit tests (`unity`) | the host, the runner | `include/` |
 | `platformio.ini` | the board, debug and native environments | — | — |
 | `dashboard/server/` | the backend: the binary `xrfd-dashboard`, the bridge and the page's server, its tests in each module | ts5-server | chrono, serde, signal-hook, socket2, tiny_http |
-| `dashboard/frontend/` | the Svelte page, built to `dist/`, which the binary serves | the build step | svelte, vite |
-| `dashboard/setup/` | `run.sh`, `install.sh`, `firewall.sh`, the unit | ts5-server | cargo, npm |
+| `dashboard/frontend/` | the Svelte page, built to `dist/`, which the binary serves | the release's runner | svelte, vite |
+| `dashboard/setup/` | `run.sh` starts the packaged binary, `firewall.sh` is root's one step | ts5-server | bash, ufw where it is active |
+| `.github/workflows/` | `ci.yml` the check; `release.yml` the package at a version's tag | GitHub's runners | `scripts/check.sh`, `scripts/package.sh`, `scripts/release-notes.sh` |
 | `tools/` | operator aids: control, monitor, send, firewall, in `.sh`, `.bat`, `.ps1` | the operator's PC | — |
 | `Example/` | the FreeD sample scripts | — | — |
 | `server.toml`, `MANUAL.md`, `README.md` | the server-manager manifest, the manual, the design notes | — | — |
 | `doc/` | the design in force, the plans | — | — |
+| `scripts/package.sh`, `scripts/release-notes.sh` | a release's package and its text | the release's runner | `server.toml` for the repository's name, `CHANGELOG.md` |
 | `scripts/`, `.claude/`, `roles/`, `git-hooks/` | the harness and the check | the sessions' host | `chun-harness`, their source |

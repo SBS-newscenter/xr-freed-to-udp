@@ -227,7 +227,7 @@ echo "info" | nc -u -w1 <장비-ip> 50998
 `tools/`의 도구는 12초 내에 새 IP를 자동으로 따라간다. 웹 dashboard는 선택한 장비를 유지하므로 상단 device 목록에서 새 IP를 직접 선택해야 한다. 기존 IP는 NO SIGNAL 상태로 목록에 남는다.
 
 ### 지난 기록을 확인할 때
-웹 dashboard는 서버의 `data/history/`에 날짜별 파일 두 가지를 남긴다.
+웹 dashboard는 서버의 `data/history/`에 날짜별 파일 두 가지를 남긴다. 릴리스 패키지로 설치한 서버에서는 프로젝트 폴더의 `shared/data/history/`이며, 버전을 바꾸어도 유지된다.
 
 - `events-YYYY-MM-DD.txt`: Event log 전체(장비 발견, NO SIGNAL, 복구, 재부팅, 명령). 삭제하지 않음. dashboard 재시작 시 최근 80건을 화면에 다시 표시
 - `status-YYYY-MM-DD.txt`: 장비가 5초마다 보내는 상태 라인 전체. 30일이 지난 파일은 자동 삭제

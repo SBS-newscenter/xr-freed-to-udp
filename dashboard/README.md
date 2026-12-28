@@ -12,43 +12,46 @@ The target is **Linux** (`server-manager` supervises it via `server.toml`). A Wi
 PC that has to host it runs these scripts under WSL2, in its mirrored networking mode so
 the broadcast reaches the guest; that route is not tried.
 
-## Install (once)
+## Install
+
+A host installs a release's package through `server-manager`, which writes the unit and
+runs it as the managing account's own; nothing is built there. What the host must have
+already, root's one step and what outlives a version are in the repository's
+[`README.md`](../README.md), under "대시보드 서버 설치".
+
+## Release
+
+A pushed tag `vMAJOR.MINOR.PATCH` starts `.github/workflows/release.yml`, which builds the
+server and the page, packs them with `scripts/package.sh` and publishes the package as the
+one file of that tag's GitHub release. The tag is `v` and the version of
+`dashboard/server/Cargo.toml`, and `CHANGELOG.md` has a section for it; otherwise the run
+ends before it builds. A pull request that changes what a release is made of, and a start by
+hand, build the same package and keep it as the run's artifact `package`:
 
 ```
-cd dashboard
-bash setup/install.sh
+gh run download <run id> -n package -D <empty folder>
 ```
-Builds the binary (`cargo build --release --locked`) and the frontend, and — only if
-`ufw` is active — adds inbound rules for UDP 50999 / TCP 10000. A default server has no
-firewall, and `firewall.sh` is a no-op then.
-
-Prerequisites, all **build time only**; the running service is the one binary and the built page:
-- Rust — `rustup` (https://rustup.rs); the floor is `rust-version` in `dashboard/server/Cargo.toml`
-- Node.js — e.g. via fnm/nvm
 
 ## Run
 
-```
-bash dashboard/setup/run.sh
-```
-Or as a managed service (autostart + restart-on-failure):
-```
-# edit WorkingDirectory in setup/xr-freed-to-udp.service to the deploy path, then:
-sudo cp setup/xr-freed-to-udp.service /etc/systemd/system/
-sudo systemctl daemon-reload && sudo systemctl enable --now xr-freed-to-udp
-```
-
-Then open `http://localhost:10000` (this PC) or `http://<this-pc-ip>:10000` (other PCs).
-The service conforms to the workspace `server.toml` contract, so `server-manager` can
-supervise start/stop/restart and boot autostart.
+An unpacked package starts with `bash dashboard/setup/run.sh` from its top folder, on the
+port of its `server.toml`; `--port <n>` takes another. It listens for devices on every
+interface and asks each one it hears for its targets, so a trial on a network with a device
+in use reaches that device.
 
 ## Develop
 
+Needs Rust (the floor is `rust-version` in `dashboard/server/Cargo.toml`) and Node.js.
+
 ```
-# the binary's tests, lint and format
-cd dashboard/server && cargo test && cargo clippy --all-targets -- -D warnings && cargo fmt --check
-# frontend dev server (proxies /api and /events to the running backend on :10000)
-cd dashboard/frontend && npm run dev
+# the page, built to dist/, which the server serves
+(cd dashboard/frontend && npm ci && npm run build)
+# the server, from the repository's root: http://localhost:10000
+cargo run --manifest-path dashboard/server/Cargo.toml
+# the page's dev server (proxies /api and /events to the running server on :10000)
+(cd dashboard/frontend && npm run dev)
+# the server's tests, lint and format
+(cd dashboard/server && cargo test && cargo clippy --all-targets -- -D warnings && cargo fmt --check)
 ```
 
 ## Endpoints
