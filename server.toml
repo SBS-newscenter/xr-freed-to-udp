@@ -8,9 +8,9 @@
 # also the package's and the project's folder on a host, and is written nowhere
 # else: scripts/package.sh reads it from this line.
 repository = "SBS-newscenter/XR-FreeD_to_UDP"
-# What outlives a version, as the program writes it: data/ holds the event log
-# and the status lines (data/history/), log/ a line at each start and stop.
-shared = ["data/", "log/"]
+# What outlives a version: data/, where the program keeps the event log and the
+# status lines (data/history/). It writes nowhere else.
+shared = ["data/"]
 
 [[service]]
 name = "xr-freed-to-udp"

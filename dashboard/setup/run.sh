@@ -12,7 +12,7 @@ if [[ ! -x "$bin" ]]; then
   echo "run.sh: no program at $bin: this is no unpacked release; the repository's tree is started with cargo run (dashboard/README.md)" >&2
   exit 1
 fi
-# server.toml, data/, log/ and the built page are found from the top folder.
+# server.toml, data/ and the built page are found from the top folder.
 cd "$root"
 # exec: the program replaces this shell, so systemd's SIGTERM reaches it itself.
 exec "$bin" "$@"

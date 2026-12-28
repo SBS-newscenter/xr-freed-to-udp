@@ -401,8 +401,9 @@ sudo bash <services 폴더>/XR-FreeD_to_UDP/current/dashboard/setup/firewall.sh
 
 버전을 바꾸어도 유지되는 파일은 프로젝트 폴더의 `shared/`에 있습니다. 각 버전의 폴더에는 이곳을 가리키는 link만 있습니다.
 
-- `shared/data/` — `history/`에 event log와 장비 상태 라인([MANUAL.md](MANUAL.md)의 "지난 기록을 확인할 때"), 그리고 실행 중인 동안의 `xrfd.pid`
-- `shared/log/` — 서비스의 시작과 종료를 한 줄씩 남기는 날짜별 파일
+- `shared/data/history/` — event log와 장비 상태 라인의 날짜별 파일([MANUAL.md](MANUAL.md)의 "지난 기록을 확인할 때")
+
+서비스의 시작과 종료는 파일이 아니라 host의 journal에 남습니다(`journalctl --user -u xr-freed-to-udp`).
 
 ---
 

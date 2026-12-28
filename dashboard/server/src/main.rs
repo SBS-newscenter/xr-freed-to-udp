@@ -2,7 +2,7 @@
 //! the threads, and on SIGTERM or SIGINT come down in order.
 //!
 //! It runs from a release's top folder, where `setup/run.sh` starts it:
-//! `server.toml`, `data/`, `log/` and the built page are found from there. The
+//! `server.toml`, `data/` and the built page are found from there. The
 //! repository's root has them in the same places, once the page is built.
 
 use std::path::PathBuf;
@@ -11,10 +11,10 @@ use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
 
 use xrfd_dashboard::bridge::{Bridge, CMD_TIMEOUT, bind_diag, udp_ask};
-use xrfd_dashboard::clock::{local_time, wall_now};
+use xrfd_dashboard::clock::wall_now;
 use xrfd_dashboard::history::{History, Kind};
 use xrfd_dashboard::http::{self, App};
-use xrfd_dashboard::service::{append_lifecycle, port_from_manifest, write_pidfile};
+use xrfd_dashboard::service::port_from_manifest;
 use xrfd_dashboard::state::{Hub, State};
 use xrfd_dashboard::{CTRL_PORT, DIAG_PORT, STATUS_KEEP_DAYS};
 
@@ -22,7 +22,7 @@ use xrfd_dashboard::{CTRL_PORT, DIAG_PORT, STATUS_KEEP_DAYS};
 /// cover the page's files and its few JSON requests.
 const WORKERS: usize = 4;
 const USAGE: &str = "xrfd-dashboard [--root <top folder>] [--port <port>]\n\
-                     \x20 --root  where server.toml, data/, log/ and the built page are (default: .)\n\
+                     \x20 --root  where server.toml, data/ and the built page are (default: .)\n\
                      \x20 --port  the page's port (default: the port of server.toml)";
 
 struct Args {
@@ -81,24 +81,7 @@ fn run() -> Result<(), String> {
     };
     let mut bridge = Bridge::new(hub, Some(history), ask);
 
-    let pid = std::process::id();
-    let pidfile = args.root.join("data/xrfd.pid");
-    let log_dir = args.root.join("log");
-    write_pidfile(&pidfile, pid, local_time(started))
-        .map_err(|error| format!("writing {} failed: {error}", pidfile.display()))?;
     let version = env!("CARGO_PKG_VERSION");
-    // The manager's log view is a convenience: the service runs without its line.
-    if let Err(error) = append_lifecycle(
-        &log_dir,
-        "STARTED",
-        &format!("version={version} pid={pid}"),
-        local_time(started),
-    ) {
-        eprintln!(
-            "xrfd-dashboard: writing the start line under {} failed: {error}",
-            log_dir.display()
-        );
-    }
     println!(
         "XRFD dashboard {version} listening on http://0.0.0.0:{port}  (http://localhost:{port})"
     );
@@ -112,23 +95,6 @@ fn run() -> Result<(), String> {
         }
     });
 
-    if let Err(error) = std::fs::remove_file(&pidfile) {
-        eprintln!(
-            "xrfd-dashboard: removing {} failed: {error}",
-            pidfile.display()
-        );
-    }
-    if let Err(error) = append_lifecycle(
-        &log_dir,
-        "STOPPED",
-        &format!("pid={pid}"),
-        local_time(wall_now()),
-    ) {
-        eprintln!(
-            "xrfd-dashboard: writing the stop line under {} failed: {error}",
-            log_dir.display()
-        );
-    }
     Ok(())
 }
 
