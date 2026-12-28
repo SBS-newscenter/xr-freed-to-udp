@@ -24,6 +24,16 @@ over. Beside this file a session reads:
   depend on what.
   A map of the present: a change rewrites the cell it touches and never
   appends to it.
+- **`CONTRACT.md` of server-manager** — what a service's repository keeps so
+  that server-manager can install, update and watch it: the repository on
+  GitHub, the manifest, the package, the release, and how the program
+  starts, stops, logs and answers its health path. A session reads it before
+  it changes any of those here (the manifest `server.toml`, the setup
+  scripts, the release's workflow and what packs it), in the clone of
+  server-manager beside this repository, as its `main` has it: in any
+  worktree under `~/Workspaces/SBS/server-manager/`, `git fetch -q origin &&
+  git show origin/main:CONTRACT.md`. A rule is cited by its name, as
+  `own-port` of server-manager's `CONTRACT.md`.
 - **GitHub Issues** — `gh issue list` is the open work.
 - **`doc/YYYY-MM-DD-<subject>-design.md` · `-plan.md` · `-measurement.md`** —
   decisions as `D` numbers, a plan's tasks with no code, and a measurement
