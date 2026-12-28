@@ -1,8 +1,9 @@
 //! The service's entry point: read the arguments, bind the two sockets, start
 //! the threads, and on SIGTERM or SIGINT come down in order.
 //!
-//! It runs from the repository's root, where `setup/run.sh` starts it:
-//! `server.toml`, `data/`, `log/` and the built page are found from there.
+//! It runs from a release's top folder, where `setup/run.sh` starts it:
+//! `server.toml`, `data/`, `log/` and the built page are found from there. The
+//! repository's root has them in the same places, once the page is built.
 
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -20,7 +21,7 @@ use xrfd_dashboard::{CTRL_PORT, DIAG_PORT, STATUS_KEEP_DAYS};
 /// Threads taking requests. An event stream has a thread of its own, so four
 /// cover the page's files and its few JSON requests.
 const WORKERS: usize = 4;
-const USAGE: &str = "xrfd-dashboard [--root <repository root>] [--port <port>]\n\
+const USAGE: &str = "xrfd-dashboard [--root <top folder>] [--port <port>]\n\
                      \x20 --root  where server.toml, data/, log/ and the built page are (default: .)\n\
                      \x20 --port  the page's port (default: the port of server.toml)";
 
