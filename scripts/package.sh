@@ -123,6 +123,9 @@ fill() {
   install -m 0644 -- "${ROOT}/server.toml" "${ROOT}/README.md" "${ROOT}/CHANGELOG.md" "${top}/" ||
     die 1 "cannot copy the repository's files from ${ROOT}"
   printf '%s\n' "${tag}" >"${top}/VERSION" || die 1 "cannot write ${top}/VERSION"
+  # The mode of a folder install -D makes on the way is 755 in one system's
+  # coreutils and the caller's umask in another's.
+  find "${top}" -type d -exec chmod 0755 -- {} + || die 1 "cannot set the folders' mode"
   chmod 0644 -- "${top}/VERSION" || die 1 "cannot set the mode of ${top}/VERSION"
 }
 
