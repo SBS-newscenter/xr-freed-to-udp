@@ -3,6 +3,15 @@
 One section per release, written from the merges into `main` since the tag
 before it.
 
+## v0.2.2 — 2026-12-29
+
+The dashboard reaches a host as a release's package: server-manager
+installs and updates it and runs it as a unit of the account's own, and
+nothing is built on the host. The repository is named `xr-freed-to-udp`,
+as the service is.
+
+- Issue #11: Release the dashboard as a package that runs as the account's own unit (PR #12)
+
 ## v0.2.1 — 2026-11-29
 
 The dashboard's backend is the Rust binary `xrfd-dashboard`; the Python

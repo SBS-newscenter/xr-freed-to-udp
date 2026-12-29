@@ -369,6 +369,44 @@ powershell -ExecutionPolicy Bypass -File .\tools\xrfd_ctl.ps1 "status" -Ip 10.10
 > **주의**: 원격 제어로 저장된 EEPROM 설정은 코드 기본값보다 우선합니다 (`CONFIG_MAGIC` 일치 시). 이후 코드에서 기본 타겟을 바꿀 때는 `CONFIG_MAGIC`을 bump해야 적용됩니다.
 > 폐쇄 show LAN 전제로 인증이 없습니다 — 외부 접근 가능한 네트워크에서는 사용하지 마세요.
 
+## 대시보드 서버 설치 (릴리스 패키지)
+
+상시 운영하는 웹 dashboard(`dashboard/`)는 이 저장소의 GitHub release에 붙은 패키지 파일 하나로 설치합니다. `server-manager`가 패키지를 받아 풀고, 관리 계정의 user unit `xr-freed-to-udp`를 직접 작성해 실행합니다. host에서는 아무것도 빌드하지 않습니다.
+
+```bash
+server-manager install SBS-newscenter/xr-freed-to-udp    # 최초 설치
+server-manager update xr-freed-to-udp                    # 새 버전으로
+server-manager rollback xr-freed-to-udp                  # 이전 버전으로
+```
+
+### host에 미리 있어야 하는 것
+
+- **x86_64 Linux, Debian 13 또는 그 이후** — 서버 프로그램이 요구하는 C library는 glibc 2.41을 넘지 않습니다. Rust와 Node.js는 필요 없습니다.
+- **장비와 같은 LAN segment** — 진단 broadcast(UDP 50999)는 router를 넘지 않습니다.
+- **비어 있는 TCP 10000** — 페이지의 port입니다. `server.toml`의 `port`이며, server-manager의 port 변경은 다음 버전에도 유지됩니다.
+- **`server-manager`** — services 폴더와 `gh` 로그인을 포함합니다(server-manager의 README 참고).
+- **관리 계정의 lingering** — `loginctl enable-linger <계정>`. 없으면 host가 부팅해도 계정이 로그인할 때까지 서비스가 시작되지 않습니다.
+
+### root가 한 번 하는 일
+
+방화벽 규칙(UDP 50999, TCP 10000) 추가뿐이며, `ufw`가 켜져 있을 때만 동작합니다. `ufw`가 없거나 꺼져 있으면 아무것도 바꾸지 않습니다.
+
+```bash
+sudo bash <services 폴더>/xr-freed-to-udp/current/dashboard/setup/firewall.sh
+```
+
+페이지의 port를 바꾸었다면 그 port의 규칙은 따로 추가해야 합니다.
+
+### `shared/`에 남는 것
+
+버전을 바꾸어도 유지되는 파일은 프로젝트 폴더의 `shared/`에 있습니다. 각 버전의 폴더에는 이곳을 가리키는 link만 있습니다.
+
+- `shared/data/history/` — event log와 장비 상태 라인의 날짜별 파일([MANUAL.md](MANUAL.md)의 "지난 기록을 확인할 때")
+
+서비스의 시작과 종료는 파일이 아니라 host의 journal에 남습니다(`journalctl --user -u xr-freed-to-udp`).
+
+---
+
 ## 산업 현장 시나리오 검증
 
 ### ✅ 라이브 방송 스튜디오

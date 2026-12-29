@@ -781,7 +781,7 @@ fps 차트 히스토리를 비운다 — 이전 장치의 곡선이 이어지면
 
 ## 배포 (전 task 완료 후, 운영자 수행)
 
-대시보드는 ts5-server의 `/opt/xr-freed-to-udp`에 systemd 유닛(`xr-freed-to-udp.service`)으로 배포돼 있다. `docs/XR-FreeD_to_UDP/STATUS.md` 참고.
+대시보드는 ts5-server의 `/opt/xr-freed-to-udp`에 systemd 유닛(`xr-freed-to-udp.service`)으로 배포돼 있다. `docs/xr-freed-to-udp/STATUS.md` 참고.
 
 Claude는 이 구간에서 read-only 확인만 하고, 아래 mutation 명령은 운영자가 직접 실행한다.
 

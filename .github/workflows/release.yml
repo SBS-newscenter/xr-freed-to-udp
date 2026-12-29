@@ -1,0 +1,130 @@
+# The dashboard's release. At a pushed tag vMAJOR.MINOR.PATCH the server and
+# the page are built, packed by scripts/package.sh and attached to the GitHub
+# release of that tag, whose text is the tag's section of CHANGELOG.md
+# (scripts/release-notes.sh). A tag that is not `v` and the server's version,
+# or a version the changelog has no section for, ends the run before anything
+# is built. server-manager installs and updates the service on ts5-server from
+# that package. The firmware is no part of it.
+#
+# A pull request that changes what a release is made of, and a start by hand,
+# go as far as the package, keep it as the run's artifact and make no release:
+# the job they reach, `package`, may only read. The job `release`, which runs
+# for a pushed tag alone, is the one that may write.
+#
+# The runner's image is named by its version, never as the latest: a program
+# asks for the C library it was built on or an older one, and ubuntu-24.04's
+# is 2.39 where the host's, Debian 13's, is 2.41. scripts/package.sh refuses a
+# server that asks for a newer one. The image's own cargo and node are used.
+#
+# The release is made as a draft, the package attached, and only then is it
+# published, so no host finds a version that has no package yet. Where the
+# repository's releases are immutable, a draft is also the only one a file can
+# be attached to.
+
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  pull_request:
+    paths:
+      - .github/workflows/release.yml
+      - scripts/package.sh
+      - scripts/release-notes.sh
+      - server.toml
+      - dashboard/setup/**
+      - dashboard/server/Cargo.toml
+      - dashboard/server/Cargo.lock
+      - dashboard/frontend/package.json
+      - dashboard/frontend/package-lock.json
+      - dashboard/frontend/*.config.js
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# With the shell named, a step runs as `bash -eo pipefail`: a failing command
+# inside a pipe fails the step, which the default shell lets pass.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: tag
+        id: tag
+        run: |
+          version="$(cargo metadata --no-deps --format-version 1 --manifest-path dashboard/server/Cargo.toml |
+            jq -r '.packages[] | select(.name == "xrfd-dashboard") | .version')"
+          mkdir -p dist
+          if [[ "${GITHUB_EVENT_NAME}" == push ]]; then
+            tag="${GITHUB_REF_NAME}"
+            scripts/release-notes.sh "${tag}" "${version}" CHANGELOG.md >dist/notes.md
+          else
+            tag="v${version}"
+          fi
+          echo "tag=${tag}" >>"${GITHUB_OUTPUT}"
+
+      - name: server
+        working-directory: dashboard/server
+        run: |
+          rustc --version
+          ldd --version | head -n 1
+          cargo build --release --locked
+
+      - name: page
+        working-directory: dashboard/frontend
+        run: |
+          node --version
+          npm ci
+          npm run build
+
+      - name: package
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          package="$(scripts/package.sh "${TAG}" dashboard/server/target/release/xrfd-dashboard dashboard/frontend/dist dist)"
+          tar --list --verbose --file "${package}"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package
+          path: dist/
+          if-no-files-found: error
+
+  release:
+    needs: package
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ needs.package.outputs.tag }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: package
+          path: dist
+
+      - name: draft
+        run: gh release create "${TAG}" --draft --verify-tag --title "${TAG}" --notes-file dist/notes.md
+
+      - name: attach
+        run: gh release upload "${TAG}" dist/*.tar.gz
+
+      - name: publish
+        run: gh release edit "${TAG}" --draft=false

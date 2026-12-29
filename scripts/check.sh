@@ -12,7 +12,9 @@
 #   lint, format, exec-bits, hooks   the scripts and the hook cases
 #   frontend     dashboard/frontend/: npm ci, npm run build
 #   server       dashboard/server/: cargo fmt --check, clippy with warnings
-#                denied, cargo test, each on the versions Cargo.lock pins
+#                denied, cargo test, each on the versions Cargo.lock pins; its
+#                tests also hold dashboard/setup/'s scripts, scripts/package.sh
+#                and scripts/release-notes.sh
 #   firmware     pio test -e native (the pure logic on the host), then
 #                pio run -e uno_r4_wifi (the board build; no upload)
 #
