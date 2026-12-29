@@ -130,9 +130,11 @@ its reason beside it, never file-wide.
 - The dashboard's backend hears the device over UDP from one thread
   (`dashboard/server/src/bridge.rs`) and serves the page with SSE; a route
   never touches the status socket, and asks a device only through `Ask`.
-- `dashboard/setup/run.sh` is the one entry point for systemd, server-manager
-  and a hand start; `install.sh` is the binary's build and the frontend
-  build, and is what server-manager's update calls.
+- `dashboard/setup/run.sh` is the one entry point, for the unit
+  server-manager writes and for a hand start. Nothing is built on a host:
+  the server and the page are built by `.github/workflows/release.yml` at a
+  tag and packed by `scripts/package.sh`, and `data/` is what outlives a
+  version, which is why `server.toml` shares it.
 
 ## 10. Rust
 
