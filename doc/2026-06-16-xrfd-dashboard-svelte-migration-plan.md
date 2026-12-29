@@ -90,7 +90,7 @@ TARGETS_REFRESH_S = 30.0  # re-query 'targets' while a device is present
 DEVICE_LIVE_S = 12        # device considered live if seen within this window
 LOG_MAXLEN = 80           # event-log ring size
 
-REPO_ROOT = Path(__file__).resolve().parents[2]   # .../XR-FreeD_to_UDP
+REPO_ROOT = Path(__file__).resolve().parents[2]   # .../xr-freed-to-udp
 DATA_DIR = REPO_ROOT / "data"
 PIDFILE = DATA_DIR / "xrfd.pid"
 FRONTEND_DIST = Path(__file__).resolve().parents[1] / "frontend" / "dist"

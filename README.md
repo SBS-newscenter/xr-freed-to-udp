@@ -374,9 +374,9 @@ powershell -ExecutionPolicy Bypass -File .\tools\xrfd_ctl.ps1 "status" -Ip 10.10
 상시 운영하는 웹 dashboard(`dashboard/`)는 이 저장소의 GitHub release에 붙은 패키지 파일 하나로 설치합니다. `server-manager`가 패키지를 받아 풀고, 관리 계정의 user unit `xr-freed-to-udp`를 직접 작성해 실행합니다. host에서는 아무것도 빌드하지 않습니다.
 
 ```bash
-server-manager install SBS-newscenter/XR-FreeD_to_UDP    # 최초 설치
-server-manager update XR-FreeD_to_UDP                    # 새 버전으로
-server-manager rollback XR-FreeD_to_UDP                  # 이전 버전으로
+server-manager install SBS-newscenter/xr-freed-to-udp    # 최초 설치
+server-manager update xr-freed-to-udp                    # 새 버전으로
+server-manager rollback xr-freed-to-udp                  # 이전 버전으로
 ```
 
 ### host에 미리 있어야 하는 것
@@ -392,7 +392,7 @@ server-manager rollback XR-FreeD_to_UDP                  # 이전 버전으로
 방화벽 규칙(UDP 50999, TCP 10000) 추가뿐이며, `ufw`가 켜져 있을 때만 동작합니다. `ufw`가 없거나 꺼져 있으면 아무것도 바꾸지 않습니다.
 
 ```bash
-sudo bash <services 폴더>/XR-FreeD_to_UDP/current/dashboard/setup/firewall.sh
+sudo bash <services 폴더>/xr-freed-to-udp/current/dashboard/setup/firewall.sh
 ```
 
 페이지의 port를 바꾸었다면 그 port의 규칙은 따로 추가해야 합니다.

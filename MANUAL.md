@@ -251,7 +251,7 @@ echo "info" | nc -u -w1 <장비-ip> 50998
 ## 9. Firmware 업데이트
 
 ```bash
-cd XR_FreeD_to_UDP
+cd xr-freed-to-udp
 pio run            # 빌드
 pio run -t upload  # USB 연결된 보드에 업로드 (~6초, 직후 자동 재시작)
 ```

@@ -9,7 +9,7 @@ use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
-const TOP: &str = "XR-FreeD_to_UDP-v1.2.3-linux-x86_64";
+const TOP: &str = "xr-freed-to-udp-v1.2.3-linux-x86_64";
 
 /// The version of the C library a program's start asks for as `cc` links it.
 const AS_COMPILED: &str = "2.34";

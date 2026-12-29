@@ -7,7 +7,7 @@
 # Where server-manager looks for the next version. The name after the slash is
 # also the package's and the project's folder on a host, and is written nowhere
 # else: scripts/package.sh reads it from this line.
-repository = "SBS-newscenter/XR-FreeD_to_UDP"
+repository = "SBS-newscenter/xr-freed-to-udp"
 # What outlives a version: data/, where the program keeps the event log and the
 # status lines (data/history/). It writes nowhere else.
 shared = ["data/"]
