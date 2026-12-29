@@ -205,10 +205,6 @@ route around them.
   `deploy` skill describes a device's stages, and a host that installs a
   package takes the tag first. The Windows scripts under `tools/` are the
   operator's aids and are tried on a Windows PC by the operator.
-- **Until its move, at a time the operator names, ts5-server still runs
-  the checkout of v0.2.1** at `/opt/xr-freed-to-udp`, under the unit of the
-  system it had. That row is never updated from the panel: `main` holds
-  nothing a checkout can build, and the unit would fail at its next start.
 - The MAC address convention of the UNO R4 WiFi boards (derived from the
   RA UID, a prefix per device family) is the design's; the archived
   registry note that measured it is
