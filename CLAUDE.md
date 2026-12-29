@@ -9,6 +9,11 @@ over. Beside this file a session reads:
 | the orchestrator seat | `roles/seat.md` |
 | a lane | `roles/lane.md` |
 
+The repository is `SBS-newscenter/xr-freed-to-udp` (operator, 2026-12-29),
+named as the service and its unit are. One thing keeps the earlier name,
+`XR-FreeD_to_UDP`: the folder the worktrees are in on a machine, and the
+memory store's folder.
+
 ## Where things live
 
 - **`.claude/rules/code.md`** — the rules of the code: for the reader, one
@@ -182,18 +187,28 @@ route around them.
   tests and, once the operator reports the upload, verifies read-only over
   the device's HTTP API and `ping`. `pio device list` and other reads are a
   session's.
-- `ts5-server` runs the dashboard at `/opt/xr-freed-to-udp`, as `ncenter`,
-  as the server-manager service `xr-freed-to-udp` (`server.toml`: port
-  10000, `/health`); server-manager's update runs
-  `dashboard/setup/install.sh` as the build step. **It is on air**: reading it over ssh is fine; nothing there is pulled,
-  built, restarted, installed or toggled except on the operator's
-  instruction, which is carried out as given. How it is reached is
+- `ts5-server` runs the dashboard as `ncenter`, as the server-manager
+  service `xr-freed-to-udp` (`server.toml`: port 10000, `/health`). **It is
+  on air**: reading it over ssh is fine; nothing there is pulled, built,
+  restarted, installed or toggled except on the operator's instruction,
+  which is carried out as given. How it is reached is
   `~/obsidian-vault/SBS/.claude/hosts.md`.
-- **The deploy of the dashboard is server-manager's update** (`u`) on ts5,
-  on the operator's word; the deploy stages are not written, and the
-  `deploy` skill is the shape they take when they are. The Windows scripts
-  under `tools/` are the operator's aids and are tried on a Windows PC by
-  the operator.
+- **A host runs a release's package, and nothing is built there**
+  (operator, 2026-12-28): server-manager installs it from the package a
+  release carries, as a folder of versions under
+  `/opt/services/xr-freed-to-udp` whose link `current` names the one in
+  use, with `data/` in `shared/` beside them, and writes the unit itself, a
+  unit of the account's own (`README.md` has what the host needs first).
+  **A deploy is a release, its tag, which builds the package, and then
+  server-manager's update** (`U`), the operator's key press; `V` goes back
+  to the version kept before. The deploy stages are not written: the
+  `deploy` skill describes a device's stages, and a host that installs a
+  package takes the tag first. The Windows scripts under `tools/` are the
+  operator's aids and are tried on a Windows PC by the operator.
+- **Until its move, at a time the operator names, ts5-server still runs
+  the checkout of v0.2.1** at `/opt/xr-freed-to-udp`, under the unit of the
+  system it had. That row is never updated from the panel: `main` holds
+  nothing a checkout can build, and the unit would fail at its next start.
 - The MAC address convention of the UNO R4 WiFi boards (derived from the
   RA UID, a prefix per device family) is the design's; the archived
   registry note that measured it is
