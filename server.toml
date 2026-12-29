@@ -1,15 +1,28 @@
-[hooks]
-# server-manager의 U(업데이트)가 pull 직후 호출하는 재빌드 스텝.
-# cargo build --release --locked(백엔드) + npm ci && npm run build(프론트엔드). 멱등하다.
-post_install = "bash dashboard/setup/install.sh"
+# How the newsroom's tools on ts5-server know the dashboard. server-manager
+# installs and updates it from the releases of the repository below, and writes
+# its unit from what stands here; ts5-portal lists the service by the same file
+# and asks the port's health path whether it is up.
+
+[release]
+# Where server-manager looks for the next version. The name after the slash is
+# also the package's and the project's folder on a host, and is written nowhere
+# else: scripts/package.sh reads it from this line.
+repository = "SBS-newscenter/xr-freed-to-udp"
+# What outlives a version: data/, where the program keeps the event log and the
+# status lines (data/history/). It writes nowhere else.
+shared = ["data/"]
 
 [[service]]
 name = "xr-freed-to-udp"
 type = "web"
 description = "XR FreeD→UDP 장비 브릿지 대시보드 (Rust + Svelte/Vite)"
 command = "bash dashboard/setup/run.sh"
-host = "0.0.0.0"           # LAN 브라우저 접근 필요(방화벽으로 제어)
+# Every interface: the page is opened from other machines on the office LAN.
+host = "0.0.0.0"
+# The program listens on this port, and server-manager's port edit rewrites
+# this line and keeps it for every version after.
 port = 10000
 health_path = "/health"
-pidfile = "data/xrfd.pid"
+# A unit of the managing account's own, which server-manager writes.
+scope = "user"
 autostart_service = "xr-freed-to-udp"

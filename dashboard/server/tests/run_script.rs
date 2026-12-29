@@ -1,12 +1,12 @@
 //! `dashboard/setup/run.sh`, the service's one entry point, tried in a copy
-//! of the tree's shape so that no real binary is started.
+//! of the package's shape so that no real program is started.
 
 use std::fs;
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
-/// A repository root of the test's own, holding only a copy of `run.sh`.
+/// A package's top folder of the test's own, holding only a copy of `run.sh`.
 fn tree(name: &str) -> PathBuf {
     let root = std::env::temp_dir().join(format!("xrfd-run-{}-{name}", std::process::id()));
     let _ = fs::remove_dir_all(&root);
@@ -26,25 +26,23 @@ fn run(root: &Path, arguments: &[&str]) -> Output {
 }
 
 #[test]
-fn run_script_says_what_is_missing_when_nothing_is_built() {
-    // Red when a start with no binary fails without naming the build step.
-    let root = tree("unbuilt");
+fn run_script_says_what_is_missing_where_there_is_no_program() {
+    // Red when a start in a tree that is no package fails without saying so.
+    let root = tree("no-program");
     let output = run(&root, &[]);
     assert_eq!(output.status.code(), Some(1));
-    assert!(String::from_utf8_lossy(&output.stderr).contains("install.sh"));
+    assert!(String::from_utf8_lossy(&output.stderr).contains("no unpacked release"));
     let _ = fs::remove_dir_all(&root);
 }
 
 #[test]
-fn run_script_starts_the_binary_from_the_repository_root_with_its_arguments() {
-    // Red when the binary is started from another directory, where it would
+fn run_script_starts_the_program_from_the_top_folder_with_its_arguments() {
+    // Red when the program is started from another folder, where it would
     // find no server.toml, or the arguments are dropped on the way.
-    let root = tree("built");
-    let release = root.join("dashboard/server/target/release");
-    fs::create_dir_all(&release).unwrap();
-    let binary = release.join("xrfd-dashboard");
-    fs::write(&binary, "#!/bin/sh\npwd -P\necho \"$*\"\n").unwrap();
-    fs::set_permissions(&binary, fs::Permissions::from_mode(0o755)).unwrap();
+    let root = tree("packed");
+    let program = root.join("xrfd-dashboard");
+    fs::write(&program, "#!/bin/sh\npwd -P\necho \"$*\"\n").unwrap();
+    fs::set_permissions(&program, fs::Permissions::from_mode(0o755)).unwrap();
 
     let output = run(&root, &["--port", "9999"]);
     let printed = String::from_utf8_lossy(&output.stdout);

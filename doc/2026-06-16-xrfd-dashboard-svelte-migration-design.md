@@ -2,7 +2,7 @@
 
 - **Date:** 2026-06-16
 - **Status:** Approved design, pending implementation plan
-- **Repo:** SBS-NCENTER/XR-FreeD_to_UDP (lives in-repo under `dashboard/`)
+- **Repo:** SBS-newscenter/xr-freed-to-udp (lives in-repo under `dashboard/`)
 
 ## 1. Background & Motivation
 
@@ -64,7 +64,7 @@ cross routers/subnets). Confirmed: 10.10.204.47 (this PC) receives 10.10.204.123
 ## 4. Project Structure
 
 ```
-XR-FreeD_to_UDP/
+xr-freed-to-udp/
   dashboard/
     backend/
       app.py            # Flask: static serving + REST + SSE
