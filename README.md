@@ -384,8 +384,8 @@ server-manager rollback xr-freed-to-udp                  # 이전 버전으로
 - **x86_64 Linux, Debian 13 또는 그 이후** — 서버 프로그램이 요구하는 C library는 glibc 2.41을 넘지 않습니다. Rust와 Node.js는 필요 없습니다.
 - **장비와 같은 LAN segment** — 진단 broadcast(UDP 50999)는 router를 넘지 않습니다.
 - **비어 있는 TCP 10000** — 페이지의 port입니다. `server.toml`의 `port`이며, server-manager의 port 변경은 다음 버전에도 유지됩니다.
-- **`server-manager`** — services 폴더와 `gh` 로그인을 포함합니다(server-manager의 README 참고).
-- **관리 계정의 lingering** — `loginctl enable-linger <계정>`. 없으면 host가 부팅해도 계정이 로그인할 때까지 서비스가 시작되지 않습니다.
+- **`server-manager`** — services 폴더와 `gh` 로그인을 포함합니다(server-manager의 `deploy/README.md` 참고).
+- **systemd와 관리 계정의 lingering** — 서비스는 그 계정의 user unit으로 실행됩니다. lingering은 `loginctl enable-linger <계정>`으로 켭니다. 없으면 host가 부팅해도 계정이 로그인할 때까지 서비스가 시작되지 않습니다.
 
 ### root가 한 번 하는 일
 
