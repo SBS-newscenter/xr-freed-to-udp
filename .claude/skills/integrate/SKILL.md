@@ -39,6 +39,7 @@ On the operator's word for a deploy:
 
 ```
 1  choose       main's tip, whose check is green: gh run list --branch main --limit 3; and production holds no commit of its own beside its merges: git rev-list --no-merges origin/main..origin/production prints nothing, else a hotfix's second merge is owed first
+1a checker     before the version commit, by hand, since no workflow of this repository can fetch it: server-manager's released program (gh release download --repo SBS-newscenter/server-manager, held to the release's digest) keeps main's tip: server-manager check on the seat's worktree at origin/main, then check on that commit's package, and never check --run in the build container, where the service would ask for a device, which the release workflow builds without releasing (gh workflow run release.yml --ref main, then gh run download <run id>); each ends "NCCP 1: kept, and read from 1.0 on" with status 0, and a REFUSED line ends the release there
 2  version      steps 1 and 3 of the seat's own change: the version raised in the manifest and the lockfile's own entries, by an edit; committed with no confirmation of its own, the version named in the stage list posted for the deploy, [skip ci] in the message
 3  main         scripts/publish.sh HEAD main
 4  merge        git fetch -q origin && git switch -c release/<version> origin/production && git merge --no-ff origin/main -m "release: <version>" -m "$(git log --first-parent --format='- %s' origin/production..origin/main)"
