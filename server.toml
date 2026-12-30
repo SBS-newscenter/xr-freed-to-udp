@@ -3,6 +3,11 @@
 # its unit from what stands here; ts5-portal lists the service by the same file
 # and asks the port's health path whether it is up.
 
+# The version of NCCP, what a service and server-manager keep towards each
+# other, that this service was last brought up to. With it stated, a field
+# spelt wrong below is refused and not passed over.
+nccp = "1.0.0"
+
 [release]
 # Where server-manager looks for the next version. The name after the slash is
 # also the package's and the project's folder on a host, and is written nowhere

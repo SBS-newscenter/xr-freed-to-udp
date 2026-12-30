@@ -29,16 +29,17 @@ memory store's folder.
   depend on what.
   A map of the present: a change rewrites the cell it touches and never
   appends to it.
-- **`CONTRACT.md` of server-manager** — what a service's repository keeps so
-  that server-manager can install, update and watch it: the repository on
-  GitHub, the manifest, the package, the release, and how the program
-  starts, stops, logs and answers its health path. A session reads it before
-  it changes any of those here (the manifest `server.toml`, the setup
-  scripts, the release's workflow and what packs it), in the clone of
-  server-manager beside this repository, as its `main` has it: in any
-  worktree under `~/Workspaces/SBS/server-manager/`, `git fetch -q origin &&
-  git show origin/main:CONTRACT.md`. A rule is cited by its name, as
-  `own-port` of server-manager's `CONTRACT.md`.
+- **`nccp/NCCP.md` of server-manager** — NCCP: what a service's repository
+  keeps so that server-manager can install, update and watch it, and what
+  server-manager promises it in return: the repository on GitHub, the
+  manifest, the package, the release, how the program starts, stops, logs and
+  answers its health path, and each step of an install and an update. A
+  session reads it before it changes any of those here (the manifest
+  `server.toml`, the setup scripts, the release's workflow and what packs it),
+  in the clone of server-manager beside this repository, as its `main` has it:
+  in any worktree under `~/Workspaces/SBS/server-manager/`, `git fetch -q
+  origin && git show origin/main:nccp/NCCP.md`. A rule is cited by its name,
+  as `own-port` of server-manager's `nccp/NCCP.md`.
 - **GitHub Issues** — `gh issue list` is the open work.
 - **`doc/YYYY-MM-DD-<subject>-design.md` · `-plan.md` · `-measurement.md`** —
   decisions as `D` numbers, a plan's tasks with no code, and a measurement
@@ -205,10 +206,6 @@ route around them.
   `deploy` skill describes a device's stages, and a host that installs a
   package takes the tag first. The Windows scripts under `tools/` are the
   operator's aids and are tried on a Windows PC by the operator.
-- **Until its move, at a time the operator names, ts5-server still runs
-  the checkout of v0.2.1** at `/opt/xr-freed-to-udp`, under the unit of the
-  system it had. That row is never updated from the panel: `main` holds
-  nothing a checkout can build, and the unit would fail at its next start.
 - The MAC address convention of the UNO R4 WiFi boards (derived from the
   RA UID, a prefix per device family) is the design's; the archived
   registry note that measured it is

@@ -3,6 +3,14 @@
 One section per release, written from the merges into `main` since the tag
 before it.
 
+## v0.2.3 — 2026-12-30
+
+`server.toml` states the version of NCCP it is written for,
+`nccp = "1.0.0"`: server-manager then refuses a field spelt wrong and no
+longer passes it over. The dashboard itself is as in v0.2.2.
+
+- Issue #13: State NCCP 1.0.0 in the manifest, and mend the README's list of what the host must have (PR #14)
+
 ## v0.2.2 — 2026-12-29
 
 The dashboard reaches a host as a release's package: server-manager
