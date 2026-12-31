@@ -27,7 +27,7 @@ ts5-server, a release's package                  browsers on the office LAN
 | `test/` | the native unit tests (`unity`) | the host, the runner | `include/` |
 | `platformio.ini` | the board, debug and native environments | — | — |
 | `dashboard/server/` | the backend: the binary `xrfd-dashboard`, the bridge and the page's server, its tests in each module | ts5-server | chrono, serde, signal-hook, socket2, tiny_http |
-| `dashboard/frontend/` | the Svelte page, built to `dist/`, which the binary serves | the release's runner | svelte, vite |
+| `dashboard/frontend/` | the Svelte page, built to `dist/`, which the binary serves; its test holds the look's rules | the release's runner | svelte, vite |
 | `dashboard/setup/` | `run.sh` starts the packaged binary, `firewall.sh` is root's one step | ts5-server | bash, ufw where it is active |
 | `.github/workflows/` | `ci.yml` the check; `release.yml` the package at a version's tag | GitHub's runners | `scripts/check.sh`, `scripts/package.sh`, `scripts/release-notes.sh` |
 | `tools/` | operator aids: control, monitor, send, firewall, in `.sh`, `.bat`, `.ps1` | the operator's PC | — |

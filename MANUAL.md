@@ -66,13 +66,15 @@ FreeD Serial → UDP Forwarder의 **운영자용** 안내서입니다. 모니터
 
 ```text
 ┌────────────────────────────────────────────────────────────┐
-│ ● XRFD Dashboard           device: 10.10.204.123        ☽  │ <- dot / device IP / theme
+│ ● XRFD Dashboard                Device 10.10.204.123  [☽]  │ <- dot / device IP / theme menu
 ├────────────────────────────────────────────────────────────┤
-│ Uptime │ FreeD rate │ DHCP renew │ RTR patch │ Frames      │ <- status chips
+│ Uptime │ FreeD rate │ DHCP renew │ RTR patch │ Frames      │ <- status cards
+├────────────────────────────────────────────────────────────┤
+│ FreeD rate, the last readings ──────────────────────────── │ <- rate chart
 ├──────────────────────┬─────────────────────────────────────┤
 │ Target 0      [ON]   │ Target 1                  [OFF]     │ <- target cards
 │ 10.10.204.184:50001  │ 10.10.204.175:50001                 │
-│ ok 482k fail 0 skip 0│ (dimmed)                            │
+│ ok 482k fail 0 skip 0│ (faint)                             │
 │ [Turn OFF][Edit]     │ [Turn ON][Edit]                     │
 ├──────────────────────┴─────────────────────────────────────┤
 │ Event log                              [Reboot device]     │
@@ -88,7 +90,7 @@ FreeD Serial → UDP Forwarder의 **운영자용** 안내서입니다. 모니터
 | FreeD rate | 실시간 수신 frame rate (장비 시계 기준 정밀 계산) | **59.94** 부근 고정 |
 | DHCP renew | 임대 갱신 성공/실패 누적 | 실패 0 |
 | RTR patch | 칩 타이밍 패치 적용 여부 | OK (80ms) |
-| IP conflict | **빨간 칩 출현 = IP 충돌 감지** | 안 보임 |
+| IP conflict | **빨간 카드 출현 = IP 충돌 감지** | 안 보임 |
 | badge ON/OFF | 타겟 활성화 여부 | 운영 의도대로 |
 | badge BACKOFF (주황) | 타겟 도달 불가 — 재시도 대기 중 | 해당 장비 점검 |
 | badge NO SOCKET | 칩 socket 미확보 (일시적, 자동 복구) | 지속되면 reboot |
@@ -99,7 +101,7 @@ FreeD Serial → UDP Forwarder의 **운영자용** 안내서입니다. 모니터
 - **Turn ON / OFF**: 타겟 활성화 토글. 즉시 적용 + 장비 EEPROM에 저장(재부팅 후 유지)
 - **Edit IP/Port**: 타겟 주소 변경 (변경 + 자동 활성화 + 저장)
 - **Reboot device**: 장비 재시작 (확인창 → 수 초간 FreeD 중단)
-- **☽**: 테마 전환 (dark=Monokai / light=Solarized, 브라우저별 기억)
+- **☽**: 테마 선택 (White / Dark / Solarized, 브라우저별 기억, 처음에는 Dark). `tools/`의 단독 dashboard는 Monokai / Solarized 전환
 
 ---
 

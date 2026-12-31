@@ -10,7 +10,8 @@
 #
 # Gates, in order, the cheap ones first:
 #   lint, format, exec-bits, hooks   the scripts and the hook cases
-#   frontend     dashboard/frontend/: npm ci, npm run build
+#   frontend     dashboard/frontend/: npm ci, npm test (the look's rules),
+#                npm run build
 #   server       dashboard/server/: cargo fmt --check, clippy with warnings
 #                denied, cargo test, each on the versions Cargo.lock pins; its
 #                tests also hold dashboard/setup/'s scripts, scripts/package.sh
@@ -44,7 +45,7 @@ echo "hooks"
 python3 scripts/check-hooks.py
 
 echo "frontend"
-(cd dashboard/frontend && npm ci --silent && npm run build --silent)
+(cd dashboard/frontend && npm ci --silent && npm test --silent && npm run build --silent)
 
 echo "server"
 (cd dashboard/server && cargo fmt --check && cargo clippy --quiet --locked --all-targets -- -D warnings && cargo test --quiet --locked)

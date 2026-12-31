@@ -6,7 +6,7 @@
   import StatusBar from './lib/StatusBar.svelte'
   import TargetCard from './lib/TargetCard.svelte'
   import EventLog from './lib/EventLog.svelte'
-  import ThemeToggle from './lib/ThemeToggle.svelte'
+  import ThemeMenu from './lib/ThemeMenu.svelte'
   import RateChart from './lib/RateChart.svelte'
   let es
   onMount(() => { es = connect() })
@@ -23,46 +23,49 @@
   }
 </script>
 
-<h1>
-  <span class="dot" class:live={heard} class:dead={!heard}></span>
-  XRFD Dashboard
-  <span class="dev">
-    device:
+<header class="top">
+  <span class="dot" class:live={heard}></span>
+  <h1>XRFD Dashboard</h1>
+  <div class="device">
+    <span>Device</span>
     {#if ($status.devices?.length ?? 0) > 1}
-      <select value={$status.deviceIp} on:change={onDeviceChange}>
+      <select aria-label="Device" value={$status.deviceIp} on:change={onDeviceChange}>
         {#each $status.devices as d (d.ip)}
           <option value={d.ip}>{d.ip}{d.live ? '' : ` — no signal ${fmtDuration(d.ageSec)}`}</option>
         {/each}
       </select>
     {:else}
-      {$status.deviceIp || '-'}
+      <b>{$status.deviceIp || '-'}</b>
     {/if}
-  </span>
-  <ThemeToggle/>
-</h1>
-{#if !$connected}
-  <div class="alarm" role="alert">
-    <b>DASHBOARD SERVER NOT RESPONDING</b>
-    This page has stopped updating. Everything below is the last it received. Reconnecting...
   </div>
-{:else if $status.signal === 'lost'}
-  <div class="alarm" role="alert">
-    <b>NO SIGNAL FROM {$status.deviceIp}</b>
-    Last status {$status.lastSeen}, {fmtDuration($status.silentSec)} ago.
-    Everything below is the last received, not the present.
+  <ThemeMenu/>
+</header>
+<main>
+  {#if !$connected}
+    <div class="alarm" role="alert">
+      <b>DASHBOARD SERVER NOT RESPONDING</b>
+      This page has stopped updating. Everything below is the last it received. Reconnecting...
+    </div>
+  {:else if $status.signal === 'lost'}
+    <div class="alarm" role="alert">
+      <b>NO SIGNAL FROM {$status.deviceIp}</b>
+      Last status {$status.lastSeen}, {fmtDuration($status.silentSec)} ago.
+      Everything below is the last received, not the present.
+    </div>
+  {:else if $status.signal === 'none'}
+    <div class="alarm waiting">
+      <b>NO DEVICE HEARD YET</b>
+      Listening since {$status.listeningSince}.
+    </div>
+  {/if}
+  <div class:stale={frozen}>
+    <StatusBar s={$status}/>
+    <RateChart history={$fpsHistory}/>
+    <div class="heading"><h2>Targets</h2></div>
+    <div class="targets">
+      {#each $status.targets as t}<TargetCard {t}/>{:else}<div class="card">No target info yet...</div>{/each}
+    </div>
   </div>
-{:else if $status.signal === 'none'}
-  <div class="alarm waiting">
-    <b>NO DEVICE HEARD YET</b>
-    Listening since {$status.listeningSince}.
-  </div>
-{/if}
-<div class:stale={frozen}>
-  <StatusBar s={$status}/>
-  <RateChart history={$fpsHistory}/>
-  <div class="grid">
-    {#each $status.targets as t}<TargetCard {t}/>{:else}<div class="card">No target info yet...</div>{/each}
-  </div>
-</div>
-<div class="foot"><h2>Event log</h2><button class="b-reboot" on:click={reboot}>Reboot device</button></div>
-<EventLog log={$status.log}/>
+  <div class="heading"><h2>Event log</h2><button class="stop" on:click={reboot}>Reboot device</button></div>
+  <EventLog log={$status.log}/>
+</main>

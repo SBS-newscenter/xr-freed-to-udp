@@ -4,11 +4,11 @@
     return (d?d+'d ':'')+(h?h+'h ':'')+m+'m '+(x%60)+'s'}
 </script>
 
-<div class="bar">
-  <div class="chip">Uptime<b>{fmtUp(s.up)}</b></div>
-  <div class="chip">FreeD rate<b>{(s.fps||0).toFixed(2)} fps</b></div>
-  <div class="chip" class:warn={s.dhcpFail>0}>DHCP renew<b>{s.dhcpOk} / {s.dhcpFail} fail</b></div>
-  <div class="chip" class:bad={s.rtr!=='Y'}>RTR patch<b>{s.rtr==='Y'?'OK (80ms)':'FAILED'}</b></div>
-  <div class="chip">Frames<b>{(s.rx||0).toLocaleString()}</b></div>
-  {#if s.conflict}<div class="chip bad">IP conflict<b>DETECTED</b></div>{/if}
+<div class="figures">
+  <div class="card"><span class="label">Uptime</span><b>{fmtUp(s.up)}</b></div>
+  <div class="card"><span class="label">FreeD rate</span><b>{(s.fps||0).toFixed(2)} fps</b></div>
+  <div class="card" class:warn={s.dhcpFail>0}><span class="label">DHCP renew</span><b>{s.dhcpOk} / {s.dhcpFail} fail</b></div>
+  <div class="card" class:bad={s.rtr!=='Y'}><span class="label">RTR patch</span><b>{s.rtr==='Y'?'OK (80ms)':'FAILED'}</b></div>
+  <div class="card"><span class="label">Frames</span><b>{(s.rx||0).toLocaleString()}</b></div>
+  {#if s.conflict}<div class="card bad"><span class="label">IP conflict</span><b>DETECTED</b></div>{/if}
 </div>

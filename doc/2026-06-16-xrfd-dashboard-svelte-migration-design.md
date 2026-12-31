@@ -34,7 +34,8 @@ firewall rule is **baked into the installer** idempotently, so it stops recurrin
 - Replace the dashboard with a **Python (Flask) backend + Svelte/Vite frontend**.
 - Run as **one central always-on service** on this Windows PC (10.10.204.47), which is on
   the device LAN (10.10.204.0/24); other PCs/tablets browse to it over the LAN.
-- Port the current UI (Monokai/Solarized themes, status chips, target cards, event log)
+- Port the current UI (status chips, target cards, event log), in a white, a dark and a
+  Solarized theme,
   with **minor improvements** (FreeD-rate sparkline chart, responsive layout).
 - Bake **idempotent firewall setup** into the installer so the firewall problem ends.
 - Conform to the workspace **server.toml standard contract** (port, `/health`, pidfile) so
@@ -83,7 +84,7 @@ xr-freed-to-udp/
           StatusBar.svelte  # chips: uptime, fps, dhcp, rtr, frames, conflict
           TargetCard.svelte # per-target on/off/edit
           EventLog.svelte
-          ThemeToggle.svelte# Monokai / Solarized, localStorage
+          ThemeMenu.svelte  # white / dark / Solarized, localStorage
           RateChart.svelte  # NEW: FreeD-rate sparkline
       vite.config.js
       package.json
@@ -135,7 +136,7 @@ xr-freed-to-udp/
 
 ### frontend (Svelte + Vite)
 - `api.js`: `EventSource('/events')` updates a writable store; `postCmd(cmd)` does POST.
-- Components mirror current UI + `RateChart` (fps history sparkline). Theme toggle persists
+- Components mirror current UI + `RateChart` (fps history sparkline). The theme picked persists
   to localStorage. Vite builds to `dist/`, Flask serves it.
 
 ## 6. Data Flow

@@ -1,5 +1,5 @@
 <script>export let log = []</script>
 
-<div class="log">
-  {#each log as e}<div class={e.k}>[{e.t}] {e.m}</div>{/each}
+<div class="card log">
+  {#each log as e}<div class={e.k}><time>{e.t}</time>{e.m}</div>{/each}
 </div>
