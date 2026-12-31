@@ -89,7 +89,7 @@ FreeD Serial → UDP Forwarder의 **운영자용** 안내서입니다. 모니터
 | Uptime | 장비 가동 시간 — 갑자기 줄면 재부팅 발생 | 계속 증가 |
 | FreeD rate | 실시간 수신 frame rate (장비 시계 기준 정밀 계산) | **59.94** 부근 고정 |
 | DHCP renew | 임대 갱신 성공/실패 누적 | 실패 0 |
-| RTR patch | 칩 타이밍 패치 적용 여부 | OK (80ms) |
+| RTR patch | 칩 타이밍 패치 적용 여부. 장비 수신 전에는 `-` | OK (80ms) |
 | IP conflict | **빨간 카드 출현 = IP 충돌 감지** | 안 보임 |
 | badge ON/OFF | 타겟 활성화 여부 | 운영 의도대로 |
 | badge BACKOFF (주황) | 타겟 도달 불가 — 재시도 대기 중 | 해당 장비 점검 |
