@@ -4,6 +4,7 @@
   $: pts = history.map((v,i)=>`${(i/Math.max(1,history.length-1))*100},${100-(v/max)*100}`).join(' ')
 </script>
 
-<svg class="spark" viewBox="0 0 100 100" preserveAspectRatio="none">
-  <polyline points={pts} fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke"/>
-</svg>
+<div class="card rate">
+  <span class="label">FreeD rate, the last readings</span>
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points={pts}/></svg>
+</div>

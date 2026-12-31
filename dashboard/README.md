@@ -50,6 +50,8 @@ Needs Rust (the floor is `rust-version` in `dashboard/server/Cargo.toml`) and No
 cargo run --manifest-path dashboard/server/Cargo.toml
 # the page's dev server (proxies /api and /events to the running server on :10000)
 (cd dashboard/frontend && npm run dev)
+# the page's test: the rules of its look, below
+(cd dashboard/frontend && npm test)
 # the server's tests, lint and format
 (cd dashboard/server && cargo test && cargo clippy --all-targets -- -D warnings && cargo fmt --check)
 ```
@@ -65,12 +67,21 @@ cargo run --manifest-path dashboard/server/Cargo.toml
 ## No-signal alarm
 
 The page shows a red band when the selected device's status lines stop for more than
-`DEVICE_LIVE_S` (12 s), with the time of the last line and how long ago it was, and dims
-the panels below it: they hold the last values received, not the present. A second band
-appears when the page loses its own stream from this server.
+`DEVICE_LIVE_S` (12 s), with the time of the last line and how long ago it was, and takes
+the colours out of the panels below it: they hold the last values received, not the
+present. A second band appears when the page loses its own stream from this server.
 `dashboard/server/src/bridge.rs::Bridge::watch_silence` logs the silence once and
 republishes every `SILENT_REPUBLISH_S` while it lasts, so a page that was already open
 learns of it.
+
+## The page's look
+
+The page is worn in one of three themes, picked in the menu at its head and kept by the
+browser: white and dark, which follow Supabase's look as the pages of the other services do,
+and Solarized. A browser that has kept none shows the dark one. A theme is one block of
+colours in `dashboard/frontend/src/app.css` and one line in `src/lib/theme.js::THEMES`; a
+part names what a colour is for and never the colour. `test/look.test.js` holds both to
+that, and the letters of white and dark to a contrast of 4.5 to 1.
 
 ## History on disk
 

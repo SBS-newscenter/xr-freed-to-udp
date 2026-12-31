@@ -10,15 +10,19 @@
     postCmd('target '+t.n+' set '+ip.trim()+' '+port.trim()).then(r=>alert(r))
   }
   $: badge = t.on ? (t.state==='B'?'BACKOFF':(t.state==='C'?'NO SOCKET':'ON')) : 'OFF'
-  $: cls = t.on ? ((t.state==='B'||t.state==='C')?'backoff':'on') : 'off'
+  $: cls = t.on ? ((t.state==='B'||t.state==='C')?'held':'on') : 'off'
 </script>
 
-<div class="card" class:dim={!t.on}>
-  <div class="hd"><span class="nm">Target {t.n}</span><span class="badge {cls}">{badge}</span></div>
-  <div class="addr">{t.ip} : {t.port}</div>
-  <div class="cnt">ok {t.ok.toLocaleString()} &nbsp; fail <span class:bad={t.fail>0}>{t.fail}</span> &nbsp; skip {t.skip}</div>
-  <div class="btns">
-    <button class={t.on?'b-off':'b-on'} on:click={toggle}>{t.on?'Turn OFF':'Turn ON'}</button>
-    <button class="b-edit" on:click={edit}>Edit IP/Port</button>
+<div class="card target" class:off={!t.on}>
+  <header><h3>Target {t.n}</h3><span class="badge {cls}">{badge}</span></header>
+  <div>{t.ip} : {t.port}</div>
+  <div class="counts">
+    <div><span class="label">ok</span><b>{t.ok.toLocaleString()}</b></div>
+    <div><span class="label">fail</span><b class:failed={t.fail>0}>{t.fail}</b></div>
+    <div><span class="label">skip</span><b>{t.skip}</b></div>
+  </div>
+  <div class="buttons">
+    <button class:stop={t.on} on:click={toggle}>{t.on?'Turn OFF':'Turn ON'}</button>
+    <button on:click={edit}>Edit IP/Port</button>
   </div>
 </div>

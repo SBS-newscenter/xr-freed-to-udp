@@ -1,49 +1,198 @@
-/* themes: dark = Monokai, light = Solarized (ported from tools/xrfd_dashboard.ps1) */
-*{box-sizing:border-box;margin:0;padding:0}
-body.dark{--bg:#272822;--fg:#f8f8f2;--head:#f8f8f2;--panel:#3e3d32;--border:#49483e;--muted:#a59f85;--accent:#66d9ef;--good:#a6e22e;--goodtext:#1e1f1c;--bad:#f92672;--badtext:#fff;--warn:#fd971f;--warntext:#1e1f1c;--violet:#ae81ff;--log:#1e1f1c;--logline:#3e3d32;--btn:#49483e;--addr:#e6db74}
-body.light{--bg:#fdf6e3;--fg:#657b83;--head:#586e75;--panel:#eee8d5;--border:#d3cbb7;--muted:#93a1a1;--accent:#268bd2;--good:#859900;--goodtext:#fdf6e3;--bad:#dc322f;--badtext:#fdf6e3;--warn:#cb4b16;--warntext:#fdf6e3;--violet:#6c71c4;--log:#f5eed8;--logline:#e0d9c3;--btn:#d3cbb7;--addr:#b58900}
-body{font-family:'Segoe UI','Courier New',monospace;padding:14px;max-width:920px;margin:0 auto;background:var(--bg);color:var(--fg);transition:background .3s,color .3s}
-h1{font-size:18px;color:var(--accent);display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.dot{width:12px;height:12px;border-radius:50%;background:var(--muted);display:inline-block}
-.dot.live{background:var(--good);box-shadow:0 0 8px var(--good)}
-.dot.dead{background:var(--bad);box-shadow:0 0 8px var(--bad)}
-.dev{color:var(--muted);font-size:13px;font-weight:400;margin-left:auto}
-.btn-theme{width:36px;height:30px;border:none;border-radius:8px;background:var(--btn);color:var(--fg);font-size:16px;cursor:pointer}
-.alarm{background:var(--bad);color:var(--badtext);border-radius:10px;padding:12px 16px;margin-bottom:12px;font-size:14px;font-weight:600}
-.alarm b{display:block;font-size:19px;letter-spacing:.5px;margin-bottom:2px}
-.alarm.waiting{background:var(--panel);color:var(--fg);border:1px solid var(--warn)}
-.alarm.waiting b{color:var(--warn)}
-.stale{opacity:.4}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.chip{background:var(--panel);border-radius:8px;padding:8px 14px;font-size:13px;border:1px solid var(--border)}
-.chip b{color:var(--accent);font-size:16px;display:block}
-.chip.warn b{color:var(--warn)}
-.chip.bad b{color:var(--bad)}
-.spark{width:100%;height:48px;background:var(--panel);border-radius:10px;border:1px solid var(--border);margin-bottom:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-@media(max-width:640px){.grid{grid-template-columns:1fr}}
-.card{background:var(--panel);border-radius:12px;padding:14px;border:1px solid var(--border)}
-.card.dim{opacity:0.55}
-.card .hd{display:flex;align-items:center;margin-bottom:8px}
-.card .nm{font-weight:700;font-size:15px;color:var(--head)}
-.badge{margin-left:auto;font-size:11px;font-weight:700;border-radius:6px;padding:3px 10px}
-.badge.on{background:var(--good);color:var(--goodtext)}
-.badge.off{background:var(--muted);color:var(--bg)}
-.badge.backoff{background:var(--warn);color:var(--warntext)}
-.addr{font-size:14px;color:var(--addr);margin-bottom:6px}
-.cnt{font-size:12px;color:var(--muted);margin-bottom:10px}
-.cnt .bad{color:var(--bad);font-weight:700}
-.btns{display:flex;gap:8px}
-button{border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
-.b-on{background:var(--good);color:var(--goodtext)}
-.b-off{background:var(--bad);color:var(--badtext)}
-.b-edit{background:var(--btn);color:var(--fg)}
-.b-reboot{background:var(--violet);color:#fff}
-button:hover{opacity:.85}
-.foot{display:flex;align-items:center;margin-bottom:8px}
-.foot h2{font-size:14px;color:var(--accent)}
-.foot .b-reboot{margin-left:auto}
-.log{background:var(--log);border-radius:10px;padding:10px;font-size:12px;font-family:'Courier New',monospace;max-height:220px;overflow-y:auto;border:1px solid var(--border)}
-.log div{padding:2px 0;border-bottom:1px solid var(--logline);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.log .warn{color:var(--warn)}
-.log .cmd{color:var(--accent)}
+/* How the page looks. A theme is one block of colours, each block the same
+   names, and the page wears the one its root's data-theme says. Below them a
+   part says what a colour is for and never the colour itself, so a fourth theme
+   is a fourth block. A palette is a ground for an area, a line for a border or a
+   mark, and an ink for letters: green is heard and sent, red is wrong or stops
+   something, orange is held up. */
+
+[data-theme='white'] {
+  color-scheme: light;
+  --ground: #fdfdfd;
+  --card: #ffffff;
+  --hover: #f6f6f6;
+  --chosen: #efefef;
+  --line: #e8e8e8;
+  --line-strong: #d8d8d8;
+  --ink: #030303;
+  --ink-soft: #464646;
+  --ink-faint: #696969;
+  --green-ground: #d3f8e4;
+  --green-line: #16b674;
+  --green-ink: #097c4f;
+  --red-ground: #fff0ee;
+  --red-line: #e54d2e;
+  --red-ink: #ca3214;
+  --orange-ground: #ffe3a2;
+  --orange-line: #dc7b18;
+  --orange-ink: #8a4600;
+  --shadow: #00000029;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --ground: #131413;
+  --card: #181a19;
+  --hover: #1e1e1e;
+  --chosen: #262827;
+  --line: #232423;
+  --line-strong: #303130;
+  --ink: #edefee;
+  --ink-soft: #bcbdbc;
+  --ink-faint: #989a99;
+  --green-ground: #00311d;
+  --green-line: #3ecf8e;
+  --green-ink: #85e0ba;
+  --red-ground: #3b1813;
+  --red-line: #e54d2e;
+  --red-ink: #f16a50;
+  --orange-ground: #4a2900;
+  --orange-line: #db8e00;
+  --orange-ink: #f2af48;
+  --shadow: #00000029;
+}
+
+/* Solarized. */
+[data-theme='light'] {
+  color-scheme: light;
+  --ground: #fdf6e3;
+  --card: #eee8d5;
+  --hover: #e0d9c3;
+  --chosen: #d3cbb7;
+  --line: #d3cbb7;
+  --line-strong: #93a1a1;
+  --ink: #586e75;
+  --ink-soft: #657b83;
+  --ink-faint: #93a1a1;
+  --green-ground: #fdf6e3;
+  --green-line: #859900;
+  --green-ink: #859900;
+  --red-ground: #fdf6e3;
+  --red-line: #dc322f;
+  --red-ink: #dc322f;
+  --orange-ground: #fdf6e3;
+  --orange-line: #cb4b16;
+  --orange-ink: #cb4b16;
+  --shadow: #00000029;
+}
+
+:root {
+  --text-small: 12px;
+  --text-control: 13px;
+  --text: 14px;
+  --text-heading: 15px;
+  --corner-button: 6px;
+  --corner-card: 8px;
+  /* How high whatever is pressed or picked from is. */
+  --control: 32px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font: var(--text)/1.5 Pretendard, 'Segoe UI', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+h1, h2, h3 { font-size: var(--text-heading); font-weight: 600; }
+:focus-visible { outline: 2px solid var(--ink-soft); outline-offset: 2px; }
+
+/* The head: whether the device is heard, which one it is, and the theme. */
+.top { display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 24px; border-bottom: 1px solid var(--line); }
+.top h1 { white-space: nowrap; }
+.dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--red-line); }
+.dot.live { background: var(--green-line); }
+.device { display: flex; align-items: center; gap: 8px; min-width: 0; margin-left: auto; color: var(--ink-faint); font-size: var(--text-control); }
+.device b { color: var(--ink); font-weight: 500; }
+
+/* What is pressed: a plain button, one that stops something, and the head's. */
+button, select {
+  height: var(--control);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--corner-button);
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: var(--text-control);
+  font-weight: 500;
+  cursor: pointer;
+}
+button { padding: 0 12px; }
+button:hover, select:hover { background: var(--hover); }
+button.stop { color: var(--red-ink); }
+button.icon { flex: none; display: grid; place-items: center; width: var(--control); padding: 0; }
+.icon svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+select { min-width: 0; padding: 0 8px; }
+
+/* The small window under the head's button. It lies over the page, so it alone
+   has a shadow. */
+.menu {
+  position: absolute;
+  inset: 48px 24px auto auto;
+  width: 148px;
+  padding: 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--corner-card);
+  background: var(--card);
+  box-shadow: 0 10px 30px var(--shadow);
+}
+.menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 0 9px; border: none; }
+.menu button[aria-pressed='true'] { background: var(--chosen); }
+.swatch { width: 14px; height: 14px; border: 1px solid var(--ink-faint); border-radius: 50%; background: var(--ground); }
+
+main { max-width: 1160px; margin: 0 auto; padding: 24px; }
+
+/* The alarms. No signal is the one filled area of the page: the red's letters
+   and ground change places. */
+.alarm { margin-bottom: 14px; padding: 14px 18px; border-radius: var(--corner-card); background: var(--red-ink); color: var(--red-ground); font-weight: 600; }
+.alarm b { display: block; font-size: 20px; letter-spacing: .5px; }
+.alarm.waiting { border: 1px solid var(--orange-line); background: var(--orange-ground); color: var(--orange-ink); }
+
+.card { padding: 14px; border: 1px solid var(--line); border-radius: var(--corner-card); background: var(--card); }
+.label { color: var(--ink-faint); font-size: var(--text-small); font-weight: 400; }
+
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.figures b { display: block; font-size: 17px; font-weight: 600; }
+.figures .warn b { color: var(--orange-ink); }
+.figures .bad { border-color: var(--red-line); background: var(--red-ground); color: var(--red-ink); }
+.figures .bad .label { color: inherit; }
+
+.rate svg { display: block; width: 100%; height: 48px; margin-top: 8px; overflow: visible; }
+.rate polyline { fill: none; stroke: var(--green-line); stroke-width: 2; vector-effect: non-scaling-stroke; }
+
+/* A part's name, a line across, and what can be done to it. */
+.heading { display: flex; align-items: center; gap: 12px; min-height: var(--control); margin: 20px 0 10px; }
+.heading::after { flex: 1; border-top: 1px solid var(--line); content: ''; }
+.heading button { order: 1; }
+
+.targets { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.target header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.target .counts { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 14px; }
+.target .counts b { display: block; font-size: var(--text-control); font-weight: 500; }
+.target .failed { color: var(--red-ink); }
+.target .buttons { display: flex; gap: 8px; }
+.badge { padding: 1px 8px; border: 1px solid var(--line-strong); border-radius: var(--corner-button); color: var(--ink-faint); font-size: 11px; font-weight: 600; }
+.badge.on { border-color: var(--green-line); background: var(--green-ground); color: var(--green-ink); }
+.badge.held { border-color: var(--orange-line); background: var(--orange-ground); color: var(--orange-ink); }
+
+.log { max-height: 240px; overflow-y: auto; font: var(--text-small)/1.8 Consolas, Menlo, 'Courier New', monospace; }
+.log div { overflow: hidden; color: var(--ink-soft); text-overflow: ellipsis; white-space: nowrap; }
+.log time { margin-right: 14px; color: var(--ink-faint); }
+.log .warn { color: var(--orange-ink); }
+.log .cmd { color: var(--ink); }
+
+/* What is not the present: a target that is off, and every value received before
+   the signal was lost. The letters go faint and the colours go out, so nothing
+   there reads as live beside the alarm. */
+.off, .stale { color: var(--ink-faint); }
+.off, .stale .card { background: var(--ground); }
+.stale :is(.badge, .bad) { border-color: var(--line-strong); background: none; color: inherit; }
+.stale :is(.failed, .warn b) { color: inherit; }
+.stale polyline { stroke: var(--line-strong); }
+
+/* A phone: the device's address keeps its whole length, its word gives way. */
+@media (max-width: 480px) {
+  .top { padding: 0 14px; }
+  .menu { right: 14px; }
+  .device span { display: none; }
+  main { padding: 14px; }
+}
